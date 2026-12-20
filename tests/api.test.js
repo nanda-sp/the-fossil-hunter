@@ -1,0 +1,13 @@
+import {before,after,test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createApp} from '../server/app.js';
+let server,base;
+before(async()=>{server = createApp().listen(0,'127.0.0.1'); await new Promise((resolve,reject)=>{server.once('listening',resolve);server.once('error',reject);}); base=`http://127.0.0.1:${server.address().port}`;});
+after(async()=>{if(server) await new Promise(resolve=>server.close(resolve));});
+const post = (route,body) => fetch(base+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+test('health and headers',async()=>{const r=await fetch(base+'/api/health'); assert.equal(r.status,200); assert.deepEqual(await r.json(),{status:'ok'}); assert.equal(r.headers.get('x-content-type-options'),'nosniff'); assert.equal(r.headers.get('x-powered-by'),null); assert.equal(r.headers.get('cache-control'),'no-store');});
+test('start and choice and resume agree',async()=>{const start=await (await fetch(base+'/api/conversation')).json(); const r=await post('/api/choice',{path:start.path,choiceId:'life'}); assert.equal(r.status,200); const next=await r.json(); assert.equal(next.nodeId,'life'); assert.deepEqual(await (await post('/api/resume',{path:next.path})).json(),next);});
+test('tampered histories and invalid types rejected',async()=>{for(const body of [{path:['explore'],choiceId:'finish'},{path:'bad',choiceId:'life'},{path:[],choiceId:5},{path:['__proto__'],choiceId:'life'}]) assert.equal((await post('/api/choice',body)).status,400);});
+test('extra score data cannot change derived state',async()=>{const r=await post('/api/resume',{path:[],correct:999,discoveries:['pterosaur']}); const v=await r.json(); assert.equal(v.correct,0); assert.deepEqual(v.discoveries,[]);});
+test('malformed JSON, oversized JSON and unsupported type rejected',async()=>{const url=base+'/api/choice'; assert.equal((await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:'{' })).status,400); assert.equal((await post('/api/choice',{path:[],choiceId:'a'.repeat(10000)})).status,413); assert.equal((await fetch(url,{method:'POST',body:'hello'})).status,415);});
+test('unknown API routes return JSON 404',async()=>{const r=await fetch(base+'/api/unknown'); assert.equal(r.status,404); assert.equal(typeof (await r.json()).error,'string');});

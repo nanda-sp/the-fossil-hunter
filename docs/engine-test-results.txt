@@ -1,0 +1,93 @@
+
+> the-fossil-hunter@1.0.0 test
+> node --test tests/engine.test.js
+
+TAP version 13
+# Explored 862 valid states, 312 ending paths, 15 nodes.
+# Subtest: JSON references are valid
+ok 1 - JSON references are valid
+  ---
+  duration_ms: 1.795817
+  type: 'test'
+  ...
+# Subtest: initial state offers two routes
+ok 2 - initial state offers two routes
+  ---
+  duration_ms: 0.687485
+  type: 'test'
+  ...
+# Subtest: life route reaches the notebook
+ok 3 - life route reaches the notebook
+  ---
+  duration_ms: 0.433123
+  type: 'test'
+  ...
+# Subtest: cannot finish before collecting evidence
+ok 4 - cannot finish before collecting evidence
+  ---
+  duration_ms: 0.778049
+  type: 'test'
+  ...
+# Subtest: correct answer changes feedback and score
+ok 5 - correct answer changes feedback and score
+  ---
+  duration_ms: 0.556494
+  type: 'test'
+  ...
+# Subtest: incorrect answer gives feedback and still records evidence
+ok 6 - incorrect answer gives feedback and still records evidence
+  ---
+  duration_ms: 0.220673
+  type: 'test'
+  ...
+# Subtest: completed discovery cannot be repeated
+ok 7 - completed discovery cannot be repeated
+  ---
+  duration_ms: 0.713134
+  type: 'test'
+  ...
+# Subtest: all discoveries may be collected in any order
+ok 8 - all discoveries may be collected in any order
+  ---
+  duration_ms: 0.981455
+  type: 'test'
+  ...
+# Subtest: two final decisions create different endings
+ok 9 - two final decisions create different endings
+  ---
+  duration_ms: 0.864395
+  type: 'test'
+  ...
+# Subtest: invalid histories and choice IDs are rejected
+ok 10 - invalid histories and choice IDs are rejected
+  ---
+  duration_ms: 0.708977
+  type: 'test'
+  ...
+# Subtest: undo reconstructs state without old scores or discoveries
+ok 11 - undo reconstructs state without old scores or discoveries
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: same history gives same state and separate users do not interfere
+ok 12 - same history gives same state and separate users do not interfere
+  ---
+  duration_ms: 0.574911
+  type: 'test'
+  ...
+# Subtest: every reachable path ends cleanly and preserves invariants
+ok 13 - every reachable path ends cleanly and preserves invariants
+  ---
+  duration_ms: 21.937796
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191.690114
